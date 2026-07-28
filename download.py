@@ -11,10 +11,12 @@ def ImageDownloader(url):
     p = r'<img.*?src="(.*?)"[^\>]+>'
     img_addrs = re.findall(p, text)
 
+    import subprocess
+
     for i in img_addrs:
         #import subprocess
         #subprocess.run(["wget", i])
-        os.system("wget {}".format(i))
+        subprocess.run(["wget", i])
 
     return "DONE"
 
